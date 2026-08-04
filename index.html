@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panel Multi-Aplikasi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="device">
+
+    <!-- ===== Header perangkat ===== -->
+    <header class="device__header">
+      <div class="device__brand">
+        <span class="device__dot"></span>
+        PANEL&nbsp;<span class="device__brand-accent">MULTI</span>
+      </div>
+      <div class="device__power">DAYA: AKTIF</div>
+    </header>
+
+    <!-- ===== Selector modul (tombol fisik) ===== -->
+    <nav class="selector" role="tablist" aria-label="Pilih modul aplikasi">
+      <button class="selector__btn is-active" data-app="kalkulator" role="tab" aria-selected="true">
+        <span class="selector__num">01</span>
+        <span class="selector__label">Kalkulator</span>
+      </button>
+      <button class="selector__btn" data-app="jam" role="tab" aria-selected="false">
+        <span class="selector__num">02</span>
+        <span class="selector__label">Jam Digital</span>
+      </button>
+      <button class="selector__btn" data-app="tebak" role="tab" aria-selected="false">
+        <span class="selector__num">03</span>
+        <span class="selector__label">Tebak Angka</span>
+      </button>
+      <button class="selector__btn" data-app="cuaca" role="tab" aria-selected="false">
+        <span class="selector__num">04</span>
+        <span class="selector__label">Cuaca</span>
+      </button>
+    </nav>
+
+    <!-- ===== Layar LCD tempat setiap modul dirender ===== -->
+    <main class="screen">
+
+      <!-- ---------- MODUL 1: KALKULATOR ---------- -->
+      <section class="app is-active" id="app-kalkulator" role="tabpanel">
+        <div class="calc">
+          <div class="calc__display">
+            <div class="calc__expression" id="calcExpression">&nbsp;</div>
+            <div class="calc__result" id="calcResult">0</div>
+          </div>
+          <div class="calc__pad">
+            <button class="key key--op" data-action="clear">AC</button>
+            <button class="key key--op" data-action="backspace">⌫</button>
+            <button class="key key--op" data-action="percent">%</button>
+            <button class="key key--accent" data-op="/">÷</button>
+
+            <button class="key" data-num="7">7</button>
+            <button class="key" data-num="8">8</button>
+            <button class="key" data-num="9">9</button>
+            <button class="key key--accent" data-op="*">×</button>
+
+            <button class="key" data-num="4">4</button>
+            <button class="key" data-num="5">5</button>
+            <button class="key" data-num="6">6</button>
+            <button class="key key--accent" data-op="-">−</button>
+
+            <button class="key" data-num="1">1</button>
+            <button class="key" data-num="2">2</button>
+            <button class="key" data-num="3">3</button>
+            <button class="key key--accent" data-op="+">+</button>
+
+            <button class="key" data-num="0">0</button>
+            <button class="key" data-num=".">,</button>
+            <button class="key key--equals" data-action="equals" style="grid-column: span 2;">=</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------- MODUL 2: JAM DIGITAL ---------- -->
+      <section class="app" id="app-jam" role="tabpanel">
+        <div class="clock">
+          <div class="clock__time" id="clockTime">00:00:00</div>
+          <div class="clock__date" id="clockDate">Memuat tanggal…</div>
+          <div class="clock__zone">Zona waktu perangkat</div>
+
+          <div class="clock__stopwatch">
+            <div class="clock__sw-label">Stopwatch</div>
+            <div class="clock__sw-time" id="swTime">00:00.00</div>
+            <div class="clock__sw-controls">
+              <button class="key key--accent" id="swStart">Mulai</button>
+              <button class="key key--op" id="swStop">Jeda</button>
+              <button class="key key--op" id="swReset">Ulang</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------- MODUL 3: TEBAK ANGKA ---------- -->
+      <section class="app" id="app-tebak" role="tabpanel">
+        <div class="guess">
+          <p class="guess__hint">Aku sudah memikirkan sebuah angka antara <strong>1</strong> dan <strong>100</strong>.</p>
+          <div class="guess__feedback" id="guessFeedback">Coba tebak angkanya!</div>
+
+          <div class="guess__inputrow">
+            <input type="number" id="guessInput" class="guess__input" placeholder="Masukkan angka…" min="1" max="100" autocomplete="off">
+            <button class="key key--accent" id="guessSubmit">Tebak</button>
+          </div>
+
+          <div class="guess__meta">
+            <span>Percobaan: <strong id="guessTries">0</strong></span>
+            <span>Terbaik: <strong id="guessBest">–</strong></span>
+          </div>
+
+          <div class="guess__history" id="guessHistory"></div>
+
+          <button class="key key--op" id="guessNew" style="margin-top:12px;">Acak Angka Baru</button>
+        </div>
+      </section>
+
+      <!-- ---------- MODUL 4: CUACA ---------- -->
+      <section class="app" id="app-cuaca" role="tabpanel">
+        <div class="weather">
+          <div class="weather__searchrow">
+            <input type="text" id="weatherInput" class="weather__input" placeholder="Nama kota, mis. Yogyakarta" autocomplete="off">
+            <button class="key key--accent" id="weatherSubmit">Cari</button>
+          </div>
+          <div id="weatherBody" class="weather__body">
+            <p class="weather__placeholder">Cari nama kota untuk melihat cuaca terkini (data dari Open-Meteo).</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="device__footer">Dibuat dengan HTML, CSS &amp; JavaScript murni</footer>
+  </div>
+
+<script src="script.js"></script>
+</body>
+</html>

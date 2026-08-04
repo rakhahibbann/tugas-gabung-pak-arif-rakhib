@@ -1,0 +1,381 @@
+/* =========================================================
+   TOKEN DESAIN — Tema "Panel Instrumen Digital"
+   Palet: bodi plastik gelap, layar LCD hijau pudar, aksen amber
+   ========================================================= */
+:root {
+  --body-dark:     #17191c;
+  --panel:         #24272b;
+  --panel-raised:  #2e3237;
+  --lcd-bg:        #c7d3b3;
+  --lcd-bg-dim:    #b9c6a4;
+  --lcd-ink:       #2c3a22;
+  --lcd-ink-soft:  #4a5c3a;
+  --accent:        #e2a13b;
+  --accent-dark:   #b97e28;
+  --danger:        #c9603f;
+  --text-light:    #e9e7df;
+  --text-muted:    #8b8f92;
+
+  --font-display: 'Space Mono', monospace;
+  --font-body:    'Inter', sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at 50% 0%, #202327 0%, #101214 70%);
+  font-family: var(--font-body);
+  color: var(--text-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+/* =========================================================
+   PERANGKAT (bingkai luar)
+   ========================================================= */
+.device {
+  width: 100%;
+  max-width: 420px;
+  background: linear-gradient(160deg, var(--panel-raised), var(--panel) 60%);
+  border-radius: 22px;
+  padding: 18px;
+  box-shadow:
+    0 30px 60px -20px rgba(0,0,0,0.6),
+    inset 0 1px 0 rgba(255,255,255,0.04);
+  border: 1px solid #3a3e43;
+}
+
+.device__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 6px 14px;
+  font-family: var(--font-display);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.device__brand { display: flex; align-items: center; gap: 8px; color: var(--text-light); }
+.device__brand-accent { color: var(--accent); }
+.device__dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: #6fbf73;
+  box-shadow: 0 0 8px #6fbf73;
+  display: inline-block;
+}
+
+/* =========================================================
+   SELECTOR — tombol pemilih modul, gaya tombol fisik
+   ========================================================= */
+.selector {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.selector__btn {
+  background: var(--panel);
+  border: 1px solid #3a3e43;
+  border-radius: 10px;
+  padding: 8px 4px;
+  color: var(--text-muted);
+  font-family: var(--font-body);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  transition: transform 0.12s ease, background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.selector__btn:hover { color: var(--text-light); }
+.selector__btn:active { transform: translateY(1px); }
+
+.selector__btn.is-active {
+  background: linear-gradient(160deg, var(--accent), var(--accent-dark));
+  color: #1a1305;
+  border-color: var(--accent-dark);
+  box-shadow: 0 4px 10px -2px rgba(226,161,59,0.5);
+}
+
+.selector__num {
+  font-family: var(--font-display);
+  font-size: 10px;
+  opacity: 0.7;
+}
+.selector__label {
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.selector__btn:focus-visible,
+.key:focus-visible,
+.guess__input:focus-visible,
+.weather__input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* =========================================================
+   LAYAR LCD — wadah setiap modul
+   ========================================================= */
+.screen {
+  background: var(--lcd-bg);
+  border-radius: 14px;
+  padding: 18px;
+  min-height: 420px;
+  box-shadow: inset 0 3px 10px rgba(0,0,0,0.25), inset 0 0 0 2px #98a687;
+  color: var(--lcd-ink);
+  position: relative;
+  overflow: hidden;
+}
+
+/* efek garis scanline halus supaya terasa seperti layar LCD */
+.screen::before {
+  content: "";
+  position: absolute; inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0,0,0,0.035) 0px,
+    rgba(0,0,0,0.035) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  pointer-events: none;
+}
+
+.app { display: none; }
+.app.is-active { display: block; animation: fade-in 0.18s ease; }
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.device__footer {
+  text-align: center;
+  font-size: 10px;
+  color: var(--text-muted);
+  margin-top: 14px;
+  letter-spacing: 0.04em;
+}
+
+/* =========================================================
+   TOMBOL UMUM (dipakai lintas modul)
+   ========================================================= */
+.key {
+  font-family: var(--font-display);
+  font-size: 15px;
+  border: none;
+  border-radius: 10px;
+  padding: 14px 0;
+  background: #dbe3ca;
+  color: var(--lcd-ink);
+  cursor: pointer;
+  box-shadow: 0 2px 0 #98a687;
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+.key:active { transform: translateY(2px); box-shadow: 0 0 0 #98a687; }
+
+.key--op { background: #b9c6a4; color: var(--lcd-ink-soft); }
+.key--accent { background: var(--accent); color: #2a1c02; box-shadow: 0 2px 0 var(--accent-dark); }
+.key--equals { background: var(--lcd-ink); color: var(--lcd-bg); box-shadow: 0 2px 0 #1a2413; }
+
+/* =========================================================
+   MODUL 1 — KALKULATOR
+   ========================================================= */
+.calc__display {
+  background: rgba(0,0,0,0.06);
+  border-radius: 10px;
+  padding: 14px 16px;
+  text-align: right;
+  margin-bottom: 14px;
+  min-height: 76px;
+}
+.calc__expression {
+  font-family: var(--font-display);
+  font-size: 13px;
+  color: var(--lcd-ink-soft);
+  min-height: 16px;
+  word-break: break-all;
+}
+.calc__result {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 700;
+  word-break: break-all;
+}
+.calc__pad {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+/* =========================================================
+   MODUL 2 — JAM DIGITAL
+   ========================================================= */
+.clock { text-align: center; padding: 8px 0; }
+.clock__time {
+  font-family: var(--font-display);
+  font-size: 44px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.clock__date { font-size: 13px; margin-top: 6px; color: var(--lcd-ink-soft); }
+.clock__zone { font-size: 10px; margin-top: 2px; color: var(--lcd-ink-soft); opacity: 0.8; }
+
+.clock__stopwatch {
+  margin-top: 26px;
+  padding-top: 18px;
+  border-top: 1px dashed #98a687;
+}
+.clock__sw-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--lcd-ink-soft);
+}
+.clock__sw-time {
+  font-family: var(--font-display);
+  font-size: 30px;
+  margin: 6px 0 14px;
+}
+.clock__sw-controls {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+.clock__sw-controls .key { flex: 1; padding: 10px 0; font-size: 12px; }
+
+/* =========================================================
+   MODUL 3 — TEBAK ANGKA
+   ========================================================= */
+.guess__hint { font-size: 13px; margin: 0 0 10px; }
+.guess__feedback {
+  background: rgba(0,0,0,0.06);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  min-height: 20px;
+  margin-bottom: 14px;
+}
+.guess__inputrow { display: flex; gap: 8px; margin-bottom: 12px; }
+.guess__input {
+  flex: 1;
+  font-family: var(--font-display);
+  font-size: 16px;
+  border: none;
+  border-radius: 10px;
+  padding: 0 12px;
+  background: rgba(0,0,0,0.06);
+  color: var(--lcd-ink);
+}
+.guess__meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--lcd-ink-soft);
+  margin-bottom: 10px;
+}
+.guess__history {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.guess__chip {
+  font-family: var(--font-display);
+  font-size: 11px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: rgba(0,0,0,0.08);
+}
+.guess__chip--up { color: #6a3d1c; }
+.guess__chip--down { color: #1c4d6a; }
+.guess__chip--win { background: var(--accent); color: #2a1c02; font-weight: 700; }
+
+/* =========================================================
+   MODUL 4 — CUACA
+   ========================================================= */
+.weather__searchrow { display: flex; gap: 8px; margin-bottom: 14px; }
+.weather__input {
+  flex: 1;
+  font-family: var(--font-body);
+  font-size: 14px;
+  border: none;
+  border-radius: 10px;
+  padding: 0 12px;
+  background: rgba(0,0,0,0.06);
+  color: var(--lcd-ink);
+  height: 44px;
+}
+.weather__placeholder {
+  font-size: 13px;
+  color: var(--lcd-ink-soft);
+  text-align: center;
+  padding: 30px 10px;
+}
+.weather__error {
+  font-size: 13px;
+  color: var(--danger);
+  text-align: center;
+  padding: 20px 10px;
+}
+.weather__card {
+  text-align: center;
+  padding: 6px 0 4px;
+}
+.weather__place {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--lcd-ink-soft);
+}
+.weather__temp {
+  font-family: var(--font-display);
+  font-size: 48px;
+  font-weight: 700;
+  margin: 4px 0;
+}
+.weather__desc { font-size: 14px; margin-bottom: 14px; }
+.weather__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 10px;
+}
+.weather__stat {
+  background: rgba(0,0,0,0.06);
+  border-radius: 10px;
+  padding: 10px 4px;
+}
+.weather__stat-label {
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--lcd-ink-soft);
+}
+.weather__stat-value {
+  font-family: var(--font-display);
+  font-size: 16px;
+  margin-top: 4px;
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (max-width: 400px) {
+  .clock__time { font-size: 36px; }
+  .calc__result { font-size: 26px; }
+}
+
+/* Hormati preferensi pengguna yang mengurangi animasi */
+@media (prefers-reduced-motion: reduce) {
+  .app.is-active { animation: none; }
+  .key, .selector__btn { transition: none; }
+}
